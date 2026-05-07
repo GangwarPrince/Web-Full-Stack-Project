@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StuTrainer — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-body">
+
+  <main class="auth-page">
+
+    <!-- ── LEFT: Brand Panel ─────────────────────────── -->
+    <aside class="auth-brand">
+      <div class="brand-content">
+
+        <div class="brand-logo">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">StuTrainer</span>
+        </div>
+
+        <h1 class="brand-headline">
+          Turn marks into<br>
+          <span class="brand-highlight">a study plan.</span>
+        </h1>
+        <p class="brand-sub">
+          Upload your Excel marksheet and get instant subject-wise
+          performance analysis with personalised study suggestions.
+        </p>
+
+        <div class="brand-stats">
+          <div class="brand-stat">
+            <span class="brand-stat-num">📊</span>
+            <span class="brand-stat-label">Subject Analysis</span>
+          </div>
+          <div class="brand-stat">
+            <span class="brand-stat-num">🔴</span>
+            <span class="brand-stat-label">Weak Detection</span>
+          </div>
+          <div class="brand-stat">
+            <span class="brand-stat-num">💡</span>
+            <span class="brand-stat-label">Smart Suggestions</span>
+          </div>
+          <div class="brand-stat">
+            <span class="brand-stat-num">☁️</span>
+            <span class="brand-stat-label">Cloud Storage</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- decorative blobs -->
+      <div class="brand-blob brand-blob-1" aria-hidden="true"></div>
+      <div class="brand-blob brand-blob-2" aria-hidden="true"></div>
+    </aside>
+
+    <!-- ── RIGHT: Auth Card ──────────────────────────── -->
+    <section class="auth-card-wrap">
+      <div class="auth-card">
+
+        <!-- Tab switcher -->
+        <div class="auth-tabs" role="tablist">
+          <button id="tabLogin" class="tab-btn active"
+            role="tab" aria-selected="true" aria-controls="formLogin"
+          >Sign In</button>
+          <button id="tabRegister" class="tab-btn"
+            role="tab" aria-selected="false" aria-controls="formRegister"
+          >Register</button>
+        </div>
+
+        <!-- ── LOGIN FORM ──────────────────────────────── -->
+        <form id="formLogin" class="auth-form" novalidate>
+          <h2 class="form-title">Welcome back 👋</h2>
+          <p class="form-sub">Sign in to continue to your dashboard.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email" class="field-input"
+              placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" class="field-input"
+              placeholder="Your password" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="btn-primary w-full" id="loginSubmit">Sign In</button>
+          <p id="loginMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+        <!-- ── REGISTER FORM ───────────────────────────── -->
+        <form id="formRegister" class="auth-form hidden" novalidate>
+          <h2 class="form-title">Create account ✨</h2>
+          <p class="form-sub">Join StuTrainer — free forever.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="regName">Full name</label>
+            <input id="regName" type="text" class="field-input"
+              placeholder="Your full name" autocomplete="name" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regEmail">Email address</label>
+            <input id="regEmail" type="email" class="field-input"
+              placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regPassword">Password</label>
+            <input id="regPassword" type="password" class="field-input"
+              placeholder="At least 6 characters" autocomplete="new-password" required>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regBranch">Branch</label>
+            <input id="regBranch" type="text" class="field-input"
+              placeholder="e.g. CSE" autocomplete="organization">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regSemester">Semester</label>
+            <input id="regSemester" type="number" min="1" max="12" class="field-input"
+              placeholder="e.g. 5">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="regSubjects">Subjects (comma separated)</label>
+            <input id="regSubjects" type="text" class="field-input"
+              placeholder="Math, DBMS, Operating Systems">
+          </div>
+
+          <button type="submit" class="btn-primary w-full" id="registerSubmit">Create Account</button>
+          <p id="registerMessage" class="form-message" aria-live="polite"></p>
+        </form>
+
+      </div><!-- /.auth-card -->
+    </section>
+
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

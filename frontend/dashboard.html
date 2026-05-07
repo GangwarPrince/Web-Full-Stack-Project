@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StuTrainer — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="page dashboard-page">
+
+    <!-- ─────────────────────── TOP NAV ─────────────────────── -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">🎓</span>
+          <span class="nav-logo-text">StuTrainer</span>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Connection status">
+        <span class="nav-badge" id="connectionBadge">⏳ Connecting…</span>
+      </nav>
+      <div class="topbar-user">
+        <button class="user-info user-toggle-btn" id="userInfoToggle" type="button" aria-expanded="false" aria-controls="profileDropdown" title="Open profile settings">
+          <span class="user-avatar" id="userAvatar">?</span>
+          <div>
+            <p class="user-name" id="userNameLabel">Loading...</p>
+            <p class="user-role" id="userRoleLabel"></p>
+          </div>
+        </button>
+        <div class="profile-dropdown hidden" id="profileDropdown">
+          <h3 class="card-section-title">Profile Settings</h3>
+          <div class="profile-grid">
+            <input id="profileBranch" class="field-input" type="text" placeholder="Branch">
+            <input id="profileSemester" class="field-input" type="number" min="1" max="12" placeholder="Semester">
+            <input id="profileSubjects" class="field-input" type="text" placeholder="Subjects (comma separated)">
+            <button id="saveProfileButton" class="btn-secondary">Save Profile</button>
+          </div>
+        </div>
+        <button id="logoutButton" class="btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <section class="quick-stats-bar hidden" id="quickStats" aria-live="polite">
+      <div class="qs-inline-item"><span>Overall Score</span><strong id="qsOverall">—</strong></div>
+      <div class="qs-inline-item"><span>Strong</span><strong id="qsStrong">—</strong></div>
+      <div class="qs-inline-item"><span>Weak</span><strong id="qsWeak">—</strong></div>
+    </section>
+
+    <section class="upload-strip" id="uploadStrip">
+      <label class="file-label" for="marksFileInput">
+        <span class="file-label-icon">📎</span>
+        <span id="fileNameDisplay">Choose .xlsx or .xls file</span>
+        <input id="marksFileInput" type="file" accept=".xlsx,.xls" class="file-input-hidden">
+      </label>
+      <button id="uploadButton" class="btn-primary" disabled>Upload &amp; Analyse</button>
+      <div id="uploadProgress" class="progress hidden" aria-live="polite">
+        <div id="uploadProgressBar" class="progress-bar">0%</div>
+      </div>
+      <p id="statusMessage" class="form-message mt-0">Upload an Excel file to analyze your performance.</p>
+    </section>
+
+    <section class="dashboard-shell" id="resultsSection">
+      <aside class="sidebar-pane" aria-label="Sidebar utilities">
+        <section class="dense-section" id="manualMarksPanel">
+          <h2 class="section-title">Manual Marks Upload</h2>
+          <div class="input-stack">
+            <input id="manualSubject" class="field-input underline-input" type="text" placeholder="Subject">
+            <input id="manualScore" class="field-input underline-input" type="number" min="0" max="100" placeholder="Score (0-100)">
+            <button id="saveManualMarkButton" class="btn-primary">Add Mark</button>
+          </div>
+          <p id="manualStatusMessage" class="form-message mt-0">Add a subject and score to save manual marks.</p>
+        </section>
+
+        <section class="dense-section" id="friendsPanel">
+          <h2 class="section-title">Manage Friends</h2>
+          <input id="friendEmail" class="field-input underline-input" type="email" placeholder="Friend email">
+          <button id="addFriendButton" class="btn-secondary">Add Friend</button>
+          <p id="friendStatusMessage" class="form-message mt-0">Add a friend using their registered email.</p>
+          <div id="friendsList" class="empty-state">No friends yet.</div>
+        </section>
+      </aside>
+
+      <main class="main-pane">
+        <section class="dense-section dense-strip" id="summaryPanel">
+          <h2 class="section-title">Summary</h2>
+          <div id="summaryContent" class="empty-state">No analysis loaded yet.</div>
+        </section>
+
+        <section class="dense-section" id="subjectsPanel">
+          <h2 class="section-title">Subject Performance</h2>
+          <div id="weakTopicsContent" class="empty-state">Subject analysis will appear here.</div>
+        </section>
+
+        <section class="dense-section" id="performanceChartPanel">
+          <h2 class="section-title">Trend Sparklines</h2>
+          <div id="performanceChartContent" class="empty-state">Trend data will appear here after adding marks.</div>
+        </section>
+
+        <section class="dense-section dense-strip" id="heatmapPanel">
+          <h2 class="section-title">Weak / Strong Heatmap</h2>
+          <div id="heatmapContent" class="empty-state">Heatmap will appear here after adding marks.</div>
+        </section>
+
+        <section class="dense-section" id="progressPanel">
+          <h2 class="section-title">Progress Tracking</h2>
+          <div id="progressTrackingContent" class="empty-state">Progress timeline will appear here after adding marks.</div>
+        </section>
+
+        <section class="dense-section" id="suggestionsPanel">
+          <h2 class="section-title">Suggestions for Improvement</h2>
+          <div id="resourcesContent" class="empty-state">Suggestions will appear here after analysis.</div>
+        </section>
+
+        <section class="dense-section" id="comparePanel">
+          <h2 class="section-title">Compare Scores</h2>
+          <select id="compareFriendSelect" class="field-input underline-input field-select compare-select">
+            <option value="">Select a friend</option>
+          </select>
+          <button id="compareButton" class="btn-primary compare-btn">Compare</button>
+          <div id="compareResult" class="empty-state">Comparison details will appear here.</div>
+        </section>
+
+        <section class="dense-section" id="leaderboardPanel">
+          <h2 class="section-title">Leaderboard</h2>
+          <div id="leaderboardContent" class="empty-state">Leaderboard will appear here.</div>
+        </section>
+      </main>
+    </section>
+
+  </div><!-- /.page -->
+
+  <footer class="fixed-footer" aria-label="Copyright footer">
+    <p>Copyright © 2026 StuTrainer. All rights reserved.</p>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

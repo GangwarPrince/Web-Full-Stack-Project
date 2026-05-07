@@ -1,0 +1,13 @@
+{
+  "name": "stutrainer-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StuTrainer frontend (HTML/CSS/JS)",
+  "scripts": {
+    "dev": "http-server . -p 4200 -c-1 --proxy http://localhost:5200",
+    "start": "http-server . -p 4200 -c-1 --proxy http://localhost:5200"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
